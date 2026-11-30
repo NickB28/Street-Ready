@@ -33,7 +33,7 @@ I used Windows 11 PowerShell with a venv.
 - The disconnect regex `Received disconnect from (?P<ip>[^:]+):` does not handle IPv6 addresses, because IPv6 contains colons.
 - I ran the full 655k-line log and the 100k and 300k cuts (see PERF in the README). Memory was flat at about 20 MB. The first full run took 21.1 s (cold file read), and later runs took 3.7 s.
 - Commits only happened on Wed/Thu, so the rule of commits on three different days is not met for this week.
-- Week 06 required fix: part (a) is done (NOTES corrected). For part (b), the hand-written HashMap, the code was written by me. The file says so in its header. I did not add a prompts list to the week-06 NOTES.
+- Week 06 required fix, part (b): the HashMap in `week-06/handwritten/hash_map.py` was written by Claude, not by me, and its header says so. I did not meet the "no LLM" rule, and I did not add a prompts list to the week-06 NOTES. I am rewriting it myself from a blank file in Week 08.
 - The tests had a gap (a repeated line's count inside the window was not checked). I found it with the mutation run above, and one test was added for it. There are now 56 tests in week-07.
 
 Most of my other messages were screenshots of my screen and short replies such as "done", "next" and "i am back". I do not have an exact copy of every message, so this list is not complete.
