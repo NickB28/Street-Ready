@@ -17,3 +17,23 @@ class HashMap(Generic[K, V]):
 
     def __len__(self) -> int:
         return self._size
+
+    def _bucket_for(self, key: K) -> list[tuple[K, V]]:
+        index = hash(key) %self.capacity
+        return self._buckets[index]
+
+    def put(self, key: K, value: V) -> None:
+        bucket = self._bucket_for(key)
+        for position, (existing, _) in enumerate(bucket):
+            if existing == key:
+                bucket[position] = (key, value)
+                return
+        bucket.append((key, value))
+        self._size += 1
+
+    def get(self, key: K, default: V | None = None) -> V | None:
+        bucket = self._bucket_for(key)
+        for existing, value in bucket:
+            if existing == key:
+                return value
+        return default
