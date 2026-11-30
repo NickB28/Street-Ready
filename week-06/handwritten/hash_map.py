@@ -37,3 +37,21 @@ class HashMap(Generic[K, V]):
             if existing == key:
                 return value
         return default
+    
+    def delete(self, key: K) -> bool:
+        bucket = self._bucket_for(key)
+        for position, (existing, _) in enumerate(bucket):
+            if existing == key:
+                del bucket[position]
+                self._size -= 1
+                return True
+        return False
+
+    def __contains__(self, key: object) -> bool:
+        bucket = self._bucket_for(key)  # type: ignore[arg-type]
+        return any(existing == key for existing, _ in bucket)
+
+    def __iter__(self) -> Iterator[K]:
+        for bucket in self._buckets:
+            for key, _ in bucket:
+                yield key
