@@ -28,6 +28,9 @@ class HashMap(Generic[K, V]):
             if existing == key:
                 bucket[position] = (key, value)
                 return
+        if (self._size + 1) / self.capacity > 0.75:
+            self._resize()
+            bucket = self._bucket_for(key)
         bucket.append((key, value))
         self._size += 1
 
@@ -55,3 +58,14 @@ class HashMap(Generic[K, V]):
         for bucket in self._buckets:
             for key, _ in bucket:
                 yield key
+    @property
+    def load_factor(self) -> float:
+        return self._size / self.capacity
+
+    def _resize(self) -> None:
+        old_buckets = self._buckets
+        self._buckets = [[] for _ in range(len(old_buckets) * 2)]
+        for bucket in old_buckets:
+            for key, value in bucket:
+                self._bucket_for(key).append((key, value))
+            
