@@ -8,7 +8,7 @@ INITIAL_CAPACITY = 8
 
 class HashMap(Generic[K, V]):
     def __init__(self) -> None:
-        self._buckets = [[] for _ in range(INITIAL_CAPACITY)]
+        self._buckets: list[list[tuple[K, V]]] = [[] for _ in range(INITIAL_CAPACITY)]
         self._size = 0
 
     @property
