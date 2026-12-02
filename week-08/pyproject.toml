@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools==75.6.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sgspend"
+version = "0.1.0"
+description = "SQLite spending tracker for a Singapore student"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+sgspend = "sgspend.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+[project.optional-dependencies]
+dev = [
+    "pytest==9.1.1",
+    "ruff==0.17.3",
+    "mypy==2.4.1",
+]
+
+[tool.mypy]
+strict = true
