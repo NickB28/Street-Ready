@@ -25,5 +25,9 @@ jobs:
         run: mypy --strict week-06
       - name: Type-check week-07 with mypy
         run: mypy --strict week-07
+      - name: Install sgspend (week-08)
+        run: pip install -e ./week-08
+      - name: Type-check week-08 with mypy
+        run: mypy --strict week-08
       - name: Run tests
         run: pytest

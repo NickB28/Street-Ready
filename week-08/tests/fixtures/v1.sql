@@ -1,0 +1,10 @@
+CREATE TABLE schema_version (version INTEGER NOT NULL);
+INSERT INTO schema_version (version) VALUES (1);
+CREATE TABLE accounts (id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE CHECK (length(trim(name)) > 0), currency TEXT NOT NULL CHECK (currency IN ('SGD', 'USD')));
+CREATE TABLE categories (id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE CHECK (length(trim(name)) > 0));
+CREATE TABLE transactions (id INTEGER PRIMARY KEY, account_id INTEGER NOT NULL REFERENCES accounts(id), category_id INTEGER NOT NULL REFERENCES categories(id), date TEXT NOT NULL, amount_cents INTEGER NOT NULL, currency TEXT NOT NULL, sgd_cents INTEGER NOT NULL, description TEXT NOT NULL DEFAULT '');
+CREATE TABLE budgets (category_id INTEGER PRIMARY KEY REFERENCES categories(id), monthly_cents INTEGER NOT NULL);
+INSERT INTO accounts (id, name, currency) VALUES (1, 'Bank', 'SGD');
+INSERT INTO categories (id, name) VALUES (1, 'Food');
+INSERT INTO transactions (account_id, category_id, date, amount_cents, currency, sgd_cents, description) VALUES (1, 1, '2015-03-02', 450, 'SGD', 450, 'kopi');
+INSERT INTO transactions (account_id, category_id, date, amount_cents, currency, sgd_cents, description) VALUES (1, 1, '2015-03-03', 520, 'SGD', 520, 'lunch');
