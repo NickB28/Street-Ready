@@ -1,0 +1,61 @@
+date,account,category,amount,currency,description
+2015-03-02,Bank,Transport,2.30,,MRT to school
+2015-03-02,PayLah,Food,4.50,,Kopi and toast
+2015-03-03,PayLah,Food,5.20,,Chicken rice lunch
+2015-03-03,Bank,Transport,2.30,,MRT home
+2015-03-04,Bank,Groceries,23.80,,NTUC FairPrice
+2015-03-04,PayLah,Food,3.90,,Bubble tea
+2015-03-05,Bank,Transport,2.30,,MRT to school
+2015-03-05,PayLah,Food,5.50,,Mixed rice
+2015-03-06,Bank,Entertainment,14.00,,Movie ticket
+2015-03-06,PayLah,Food,6.80,,Dinner at hawker centre
+2015-03-07,Bank,Shopping,39.90,,T-shirt
+2015-03-07,PayLah,Food,4.20,,Brunch coffee
+2015-03-02,Bank,Transport,2.30,,MRT to school
+2015-03-08,Bank,Groceries,18.45,,Cold Storage
+2015-03-08,PayLah,Transport,3.10,,Bus
+2015-03-09,Bank,Transport,2.30,,MRT to school
+2015-03-09,PayLah,Food,5.00,,Lunch set
+2015-03-10,Bank,Bills,29.90,,Mobile plan
+2015-03-10,PayLah,Food,4.80,,Noodles
+2015-13-45,Bank,Food,6.00,,Bad date row
+2015-03-11,Bank,Transport,2.30,,MRT to school
+2015-03-11,PayLah,Food,5.60,,Chicken rice lunch
+2015-03-12,Bank,Groceries,15.20,,Fruits and milk
+2015-03-12,PayLah,Food,3.50,,Iced milo
+2015-03-13,Bank,Entertainment,12.00,,Bowling
+2015-03-13,PayLah,Food,7.20,,Pizza slice
+2015-03-14,USDCard,Entertainment,9.99,USD,Music streaming
+2015-03-14,PayLah,Transport,4.00,,Grab ride
+2015-03-15,Bank,Groceries,21.30,,Wet market
+2015-03-15,PayLah,Food,5.80,,Prata breakfast
+2015-03-04,Bank,Groceries,23.80,,NTUC FairPrice
+2015-03-16,Bank,Transport,2.30,,MRT to school
+2015-03-16,PayLah,Food,4.90,,Lunch
+2015-03-17,Bank,Shopping,25.00,,Notebook and pens
+2015-03-17,PayLah,Food,5.40,,Fish soup
+2015-03-18,Bank,Transport,2.30,,MRT to school
+2015-03-18,PayLah,Food,4.60,,Wanton mee
+2015-03-19,USDCard,Shopping,24.50,USD,Online book order
+2015-03-19,PayLah,Food,3.80,,Bubble tea
+2015-03-20,Bank,Transport,2.30,,MRT to school
+2015-03-20,PayLah,Food,5.10,,Lunch
+2015-03-20,Savings,Food,9.00,,Unknown account row
+2015-03-21,Bank,Entertainment,16.00,,Concert ticket
+2015-03-21,PayLah,Food,6.00,,Dinner
+2015-03-22,Bank,Groceries,27.60,,NTUC FairPrice
+2015-03-22,PayLah,Transport,3.20,,Bus
+2015-03-23,Bank,Transport,2.30,,MRT to school
+2015-03-23,PayLah,Food,4.70,,Lunch
+2015-03-19,USDCard,Shopping,24.50,USD,Online book order
+2015-03-24,Bank,Shopping,18.90,,Phone case
+2015-03-24,PayLah,Food,5.30,,Fish ball noodles
+2015-03-25,Bank,Transport,2.30,,MRT to school
+2015-03-25,PayLah,Food,5.90,,Lunch
+2015-03-26,Bank,Bills,15.00,,Cloud storage
+2015-03-26,PayLah,Food,4.40,,Lunch
+2015-03-27,Bank,Groceries,19.10,,Fairprice
+2015-03-27,PayLah,Food,abc,,Non-numeric amount row
+2015-03-27,PayLah,Food,6.50,,Dinner
+2015-03-28,Bank,Entertainment,8.00,,Arcade
+2015-03-28,PayLah,Food,3.60,,Ice cream
