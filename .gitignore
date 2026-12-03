@@ -225,3 +225,6 @@ week-06/data/orders_100k.csvweek-07/data/SSH.log
 !week-07/data/OpenSSH_2k.log
 
 week-07/data/SSH.tar.gz
+
+week-08/build/
+*.egg-info/

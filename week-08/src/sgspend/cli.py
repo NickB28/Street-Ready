@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """Command-line interface for sgspend.
 
 Database path order: --db, then the SGSPEND_DB environment variable, then

@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """Money operations on the sgspend database. Every query uses placeholders."""
 
 import re
