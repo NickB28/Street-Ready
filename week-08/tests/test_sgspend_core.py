@@ -46,10 +46,16 @@ def test_parse_amount_cents(text: str, cents: int) -> None:
     assert ledger.parse_amount_cents(text) == cents
 
 
-@pytest.mark.parametrize("text", ["abc", "1.234", "", "nan", "inf"])
+@pytest.mark.parametrize("text", ["abc", "1.234", "", "nan", "inf", "1e3", "99999999999999999999"])
 def test_parse_amount_rejects_bad_input(text: str) -> None:
     with pytest.raises(ValueError):
         ledger.parse_amount_cents(text)
+
+
+def test_category_lookup_ignores_case(conn: sqlite3.Connection) -> None:
+    first = ledger.get_or_create_category(conn, "Food")
+    second = ledger.get_or_create_category(conn, "food")
+    assert first == second
 
 
 @pytest.mark.parametrize("cents,text", [(1234, "12.34"), (5, "0.05"), (-320, "-3.20"), (0, "0.00")])

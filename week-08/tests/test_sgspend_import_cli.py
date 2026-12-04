@@ -286,3 +286,11 @@ def test_default_db_path(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Non
     monkeypatch.delenv("SGSPEND_DB", raising=False)
     monkeypatch.setattr(Path, "home", lambda: tmp_path)
     assert cli.resolve_db_path(None) == tmp_path / ".sgspend" / "sgspend.db"
+
+
+def test_bad_amounts_are_reported_and_skipped(conn: sqlite3.Connection, tmp_path: Path) -> None:
+    p = tmp_path / "d.csv"
+    p.write_text(HEADER + "2015-04-01,Bank,Food,3.00,,ok\n2015-04-02,Bank,Food,1e3,,sci\n2015-04-03,Bank,Food,99999999999999999999,,big\n", encoding="utf-8")
+    result = importer.import_csv(conn, p, rates())
+    assert result.added == 1
+    assert [line for line, _ in result.errors] == [3, 4]
