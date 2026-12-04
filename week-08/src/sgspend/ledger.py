@@ -31,6 +31,9 @@ class ReportRow(NamedTuple):
 
 def parse_amount_cents(text: str) -> int:
     """'12.34' -> 1234. Exact (Decimal), at most 2 decimal places."""
+    if "e" in text.lower():
+     raise ValueError("scientific notation not allowed")   
+
     try:
         value = Decimal(text.strip())
     except InvalidOperation as exc:
@@ -40,6 +43,8 @@ def parse_amount_cents(text: str) -> int:
     cents = value * 100
     if cents != cents.to_integral_value():
         raise ValueError(f"more than 2 decimal places: {text!r}")
+    if abs(cents) > 10_000_000_000:
+        raise ValueError(f"amount too large: {text!r}")   
     return int(cents)
 
 
@@ -59,7 +64,7 @@ def get_or_create_category(conn: sqlite3.Connection, name: str) -> int:
     name = name.strip()
     if not name:
         raise ValueError("category name must not be blank")
-    row = conn.execute("SELECT id FROM categories WHERE name = ?", (name,)).fetchone()
+    row = conn.execute("SELECT id FROM categories WHERE name = ? COLLATE NOCASE", (name,)).fetchone()
     if row is not None:
         return int(row[0])
     cursor = conn.execute("INSERT INTO categories (name) VALUES (?)", (name,))
