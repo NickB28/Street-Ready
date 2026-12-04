@@ -71,3 +71,13 @@ Claude declined to change the authorship notes in my files (requests 3, 4, 7, 10
 **(b) What one report SQL query does, clause by clause:** The report query adds up one month of spending per category and compares it with the budget. `FROM categories c` starts with every category. `LEFT JOIN transactions t ON t.category_id = c.id AND substr(t.date, 1, 7) = ?` attaches that category's transactions for the chosen month (the `?` is a placeholder, so the month is never pasted into the SQL). `LEFT JOIN budgets b` attaches the category's budget, and because it is a LEFT JOIN a category with no budget still appears, with an empty budget. `GROUP BY c.id` turns all the transactions of one category into one row, so `COALESCE(SUM(t.sgd_cents), 0) AS spent` is that category's total in SGD cents (0 instead of empty if there are none). `HAVING spent <> 0 OR b.monthly_cents IS NOT NULL` keeps only categories that have spending this month or a budget. `ORDER BY c.name` sorts the result alphabetically. Python then marks a category as over budget when spent is greater than the budget.
 
 *How I got this:* Claude explained the query and quizzed me with three multiple-choice questions. I got two right and the first one (why LEFT JOIN) wrong. The wording above is Claude's summary of what I was taught, not something I wrote unaided.
+## Week 08 review fix (oversize amounts, 1e3, category case)
+
+The Week 08 review asked me to write three fixes in `sgspend` myself. This is how it actually went:
+
+- **Oversize amount:** I typed `if abs(cents) > 10_000_000_000: raise ValueError(...)` myself. Claude explained that SQLite integers are 64-bit and a huge value crashes the import instead of becoming a bad row.
+- **Scientific notation:** Claude gave me the condition `"e" in text.lower()`. I typed it and wrote the error message myself.
+- **Category case:** Claude told me the keyword was `COLLATE NOCASE`. I found line 67 and added it myself.
+- **Tests:** Claude gave me the exact lines of the new tests one step at a time, and I typed them in. I added `"1e3"` and the huge number to the existing bad-input list, wrote a `food`/`Food` test, and wrote an importer test where the bad rows on lines 3 and 4 are skipped and reported.
+
+So I typed all of it, but the conditions and test lines were dictated to me, not worked out by me. I can explain each line (overflow check, `lower()`, `COLLATE NOCASE`, `pytest.raises`, the line-number assert). Results: 81 tests pass, ruff and mypy --strict are clean. Pushed as two commits (code, then tests) before any week-09 work.
