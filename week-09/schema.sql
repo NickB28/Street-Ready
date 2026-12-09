@@ -27,4 +27,5 @@ CREATE TABLE resales (
     lease_commence_year INTEGER,
     remaining_lease_months INTEGER,
     price INTEGER NOT NULL CHECK (price > 0)
-);
+);CREATE INDEX idx_resales_block ON resales(block_id);
+CREATE INDEX idx_resales_town_month ON resales(town_id, month);
