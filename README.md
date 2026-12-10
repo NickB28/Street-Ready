@@ -18,6 +18,7 @@ My goal is to build software that helps me create a strong portfolio.
 | 06 | Python: sgxbook, order book from scratch data structures | [week-06](week-06/) | Done |
 | 07 | Python: sshwatch, SSH brute-force report from the Loghub OpenSSH log | [week-07](week-07/) | Submitted (see NOTES for gaps) |
 | 08 | Python: sgspend, packaged SQLite spending tracker (integer cents, all-or-nothing import, MAS USD rates) | [week-08](week-08/) | Submitted (see NOTES for gaps) |
+| 09 | Python + SQL: hdbsql, HDB resale prices in SQLite (loader, schema, 3 of 20 queries) | [week-09](week-09/) | Partial (see NOTES for what is missing) |
 
 ## How to run Week 01
 
