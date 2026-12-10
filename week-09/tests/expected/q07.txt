@@ -1,0 +1,2 @@
+name | month | flat_type | price
+BEDOK | 2019-08 | 3 ROOM | 350000

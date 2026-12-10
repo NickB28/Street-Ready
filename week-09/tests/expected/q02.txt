@@ -1,0 +1,2 @@
+month | flat_type | price
+2019-12 | 5 ROOM | 1500000
