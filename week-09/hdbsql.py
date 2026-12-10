@@ -35,6 +35,9 @@ def main(argv: list[str] | None = None) -> int:
         conn = sqlite3.connect(args.db)
         try:
             cur = conn.execute(sql_file.read_text(encoding="utf-8-sig"))
+            if cur.description is None:
+                print("error: query is empty or returns no result", file=sys.stderr)
+                return 2
             print(" | ".join(d[0] for d in cur.description))
             rows = cur.fetchmany(args.limit) if args.limit else cur.fetchall()
             for row in rows:
