@@ -48,7 +48,7 @@ Windows PowerShell:
 
     python -c "import sqlite3; c=sqlite3.connect('week-09/hdb.db'); [print(r) for r in c.execute(open('week-09/queries/q01.sql').read())]"
 
-Queries are in `week-09/queries/` (q01 to q03 so far). A proper `hdbsql.py` runner is not written yet.
+Queries are in `week-09/queries/` (q01 to q03 so far). Or use the runner: `python week-09/hdbsql.py list` and `python week-09/hdbsql.py run q02 --db week-09/hdb.db [--limit N]`.
 
 ## Schema
 
