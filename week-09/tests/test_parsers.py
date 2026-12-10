@@ -1,5 +1,4 @@
 import pytest
-
 from load import parse_lease_months, parse_month, parse_storey
 
 

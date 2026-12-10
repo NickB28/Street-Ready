@@ -1,9 +1,8 @@
 import sqlite3
 from pathlib import Path
 
-import pytest
-
 import hdbsql
+import pytest
 
 HERE = Path(__file__).resolve().parent
 WEEK = HERE.parent
