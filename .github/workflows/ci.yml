@@ -29,5 +29,7 @@ jobs:
         run: pip install -e ./week-08
       - name: Type-check week-08 with mypy
         run: mypy --strict week-08
+      - name: Type-check week-09 with mypy
+        run: mypy --strict week-09
       - name: Run tests
         run: pytest
