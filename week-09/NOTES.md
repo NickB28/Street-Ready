@@ -24,3 +24,14 @@ The brief asked for 20 queries, tests with a fixture and hand-calculated answers
 ## Prompts
 
 I did not keep a verbatim list of my prompts this week.
+## Update: queries and findings (Thursday 10 Dec, evening)
+
+This section replaces the "What is NOT done" list above for the queries and for FINDINGS.md.
+
+**Done and pushed:** all 20 queries (q01 to q20) run on hdb.db, and FINDINGS.md with 5 findings.
+
+**Who wrote what, honestly:** I did not write any of the 20 queries from the English question alone. Claude supplied the SQL, either in full (q01 to q11) or as a skeleton with 1 to 3 blanks that I filled in (q12 to q20: a column name, a number, or a keyword). I typed every query, ran it, and checked the output. I understand what the queries return, but I cannot yet rewrite two of them from the English question without help, so I would not pass that part of the review on my own.
+
+**Deviation, q07:** the resales table does not store the street name, so q07 lists the 3 resales that matched no block (all Geylang 3-room, 2017) instead of listing unmatched streets.
+
+**Known bug:** hdbsql.py crashes with a TypeError when a query file is empty. It should print a clean error and exit 2. Not fixed yet.
