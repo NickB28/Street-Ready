@@ -48,7 +48,12 @@ Windows PowerShell:
 
     python -c "import sqlite3; c=sqlite3.connect('week-09/hdb.db'); [print(r) for r in c.execute(open('week-09/queries/q01.sql').read())]"
 
-Queries are in `week-09/queries/` (q01 to q03 so far). Or use the runner: `python week-09/hdbsql.py list` and `python week-09/hdbsql.py run q02 --db week-09/hdb.db [--limit N]`.
+All 20 queries (q01 to q20) are in `week-09/queries/`. The easiest way to run one is the runner:
+
+    python week-09/hdbsql.py list
+    python week-09/hdbsql.py run q02 --db week-09/hdb.db [--limit N]
+
+The runner exits 1 for a missing database or an unknown query, and 2 for a SQL error or an empty query.
 
 ## Schema
 
@@ -59,3 +64,23 @@ Queries are in `week-09/queries/` (q01 to q03 so far). Or use the runner: `pytho
              lease_commence_year, remaining_lease_months, price)
 
 Indexes: `resales(block_id)` and `resales(town_id, month)`.
+
+
+## Tests
+
+Windows PowerShell:
+
+    python -m pytest week-09 -q
+
+macOS / Linux:
+
+    python3 -m pytest week-09 -q
+
+The tests cover the three parsers, the runner, and five queries checked against hand-calculated answers on a small fixture database (`tests/fixture.sql`). CI also runs `mypy --strict week-09`.
+
+## Other files
+
+- `FINDINGS.md`: five findings, each with numbers and the query that produced them.
+- `PERF.md`: `EXPLAIN QUERY PLAN` and timings for the two indexes.
+- `NOTES.md`: what I learnt, what broke, and an honest account of who wrote what.
+- `data/SOURCES.md`: where the data comes from.
