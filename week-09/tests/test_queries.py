@@ -19,7 +19,7 @@ def db(tmp_path: Path) -> Path:
     return path
 
 
-@pytest.mark.parametrize("name", ["q01", "q02", "q04", "q06", "q07"])
+@pytest.mark.parametrize("name", ["q01", "q02", "q04", "q06", "q07", "q12"])
 def test_query_matches_hand_calculated_answer(
     name: str, db: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

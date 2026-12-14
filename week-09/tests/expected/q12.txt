@@ -1,0 +1,9 @@
+town | month | avg_price | change
+ANG MO KIO | 2017-03 | 400000.0 | None
+ANG MO KIO | 2019-05 | 450000.0 | None
+ANG MO KIO | 2019-06 | 460000.0 | 10000.0
+ANG MO KIO | 2020-04 | 480000.0 | None
+BEDOK | 2018-02 | 500000.0 | None
+BEDOK | 2020-06 | 520000.0 | None
+CLEMENTI | 2018-11 | 1200000.0 | None
+CLEMENTI | 2019-01 | 1000000.0 | None
