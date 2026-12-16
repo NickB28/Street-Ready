@@ -31,5 +31,7 @@ jobs:
         run: mypy --strict week-08
       - name: Type-check week-09 with mypy
         run: mypy --strict week-09
+      - name: Type-check week-10 with mypy
+        run: mypy --strict week-10
       - name: Run tests
         run: pytest
