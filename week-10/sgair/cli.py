@@ -98,7 +98,9 @@ def show_temp_day(data: dict[str, Any], date: str, station: str | None) -> None:
         if not v:
             print(label + "no readings")
             continue
-        print(f"{label}min {min(v):.1f}  max {max(v):.1f}  mean {statistics.fmean(v):.1f}  n={len(v)}")
+        print(
+            f"{label}min {min(v):.1f}  max {max(v):.1f}  mean {statistics.fmean(v):.1f}  n={len(v)}"
+        )
 
 
 def show_temp_now(data: dict[str, Any]) -> None:
