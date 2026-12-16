@@ -3,7 +3,6 @@ from collections.abc import Callable
 
 import httpx
 import pytest
-
 from sgair.retry import backoff_delay, call_with_retry
 
 

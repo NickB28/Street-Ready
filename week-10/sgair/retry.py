@@ -9,7 +9,7 @@ RETRY_STATUSES = {429, 500, 502, 503, 504}
 
 def backoff_delay(attempt: int, base: float, cap: float, rng: random.Random) -> float:
     """How long to wait before retry number `attempt` (0 = first retry)."""
-    longest = min(cap, base * 2 ** attempt)
+    longest = min(cap, base * 2**attempt)
     return rng.uniform(0, longest)
 
 
@@ -27,6 +27,7 @@ def retry_after(value: str | None, cap: float) -> float | None:
     except ValueError:
         return None
     return min(seconds, cap)
+
 
 def call_with_retry(
     send: Callable[[], httpx.Response],
@@ -54,7 +55,7 @@ def call_with_retry(
         wait = retry_after(header, 8.0)
         if wait is None:
             wait = backoff_delay(attempt, 0.5, 8.0, rng)
-        
+
         if clock() - start + wait > deadline:
             break
         if log:

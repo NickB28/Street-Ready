@@ -58,7 +58,9 @@ class Client:
             raise SchemaError("response has no 'data' object")
         return data
 
-    def pages(self, endpoint: str, params: dict[str, str] | None = None) -> Iterator[dict[str, Any]]:
+    def pages(
+        self, endpoint: str, params: dict[str, str] | None = None
+    ) -> Iterator[dict[str, Any]]:
         """Yield every page of an endpoint, following paginationToken."""
         params = dict(params or {})
         seen: set[str] = set()
@@ -80,3 +82,12 @@ class Client:
         for data in self.pages("pm25", params):
             items.extend(data.get("items", []))
         return items
+
+    def temperature(self, date: str | None = None) -> dict[str, Any]:
+        params = {"date": date} if date else {}
+        stations: list[dict[str, Any]] = []
+        readings: list[dict[str, Any]] = []
+        for data in self.pages("air-temperature", params):
+            stations = data.get("stations", stations)
+            readings.extend(data.get("readings", []))
+        return {"stations": stations, "readings": readings}
