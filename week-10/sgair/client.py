@@ -15,9 +15,20 @@ MAX_PAGES = 50
 class ApiError(Exception):
     """The API answered, but its own `code` field said something went wrong."""
 
+    def __init__(self, code: int, error_msg: str | None) -> None:
+        super().__init__(f"API error {code}: {error_msg}")
+        self.code = code
+        self.error_msg = error_msg
+
 
 class SchemaError(Exception):
     """The API answered, but the JSON was not the shape we expect."""
+
+
+def _need(data: dict[str, Any], field: str) -> Any:
+    if field not in data:
+        raise SchemaError(f"missing field '{field}'")
+    return data[field]
 
 
 class Client:
@@ -52,7 +63,7 @@ class Client:
         if not isinstance(body, dict) or "code" not in body:
             raise SchemaError("response has no 'code' field")
         if body["code"] != 0:
-            raise ApiError(f"API error {body['code']}: {body.get('errorMsg')}")
+            raise ApiError(body["code"], body.get("errorMsg"))
         data = body.get("data")
         if not isinstance(data, dict):
             raise SchemaError("response has no 'data' object")
@@ -76,18 +87,18 @@ class Client:
             params["paginationToken"] = token
         raise SchemaError(f"more than {MAX_PAGES} pages")
 
-    def pm25(self, date: str | None = None) -> list[dict[str, Any]]:
+    def fetch_pm25(self, date: str | None = None) -> list[dict[str, Any]]:
         params = {"date": date} if date else {}
         items: list[dict[str, Any]] = []
         for data in self.pages("pm25", params):
-            items.extend(data.get("items", []))
+            items.extend(_need(data, "items"))
         return items
 
-    def temperature(self, date: str | None = None) -> dict[str, Any]:
+    def fetch_temperature(self, date: str | None = None) -> dict[str, Any]:
         params = {"date": date} if date else {}
         stations: list[dict[str, Any]] = []
         readings: list[dict[str, Any]] = []
         for data in self.pages("air-temperature", params):
-            stations = data.get("stations", stations)
-            readings.extend(data.get("readings", []))
+            stations = _need(data, "stations")
+            readings.extend(_need(data, "readings"))
         return {"stations": stations, "readings": readings}
