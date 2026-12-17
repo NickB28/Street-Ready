@@ -1,1 +1,8 @@
 Week 10 prompts, copied exactly as I typed them
+
+Note: I started this file on day 1, but I did not paste every prompt into it as I went.
+Every prompt I sent is saved word for word in my Claude chat history:
+https://claude.ai/chat/01251427-f39c-4475-adcd-01763290eb99
+
+Claude was used this week for explanations and for some supplied code.
+NOTES.md says exactly who wrote what.
