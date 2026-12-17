@@ -39,10 +39,9 @@ class Client:
         sleep: Callable[[float], None] = time.sleep,
         log: Callable[[str], None] | None = None,
     ) -> None:
-        headers = {"x-api-key": api_key} if api_key else {}
+        self._headers = {"x-api-key": api_key} if api_key else {}
         self._http = http or httpx.Client(
             base_url=BASE_URL,
-            headers=headers,
             timeout=httpx.Timeout(10.0, connect=3.0),
         )
         self._sleep = sleep
@@ -51,7 +50,7 @@ class Client:
     def get(self, endpoint: str, params: dict[str, str] | None = None) -> dict[str, Any]:
         """One call, with retries. Returns the `data` part of the answer."""
         response = call_with_retry(
-            lambda: self._http.get(endpoint, params=params),
+            lambda: self._http.get(endpoint, params=params, headers=self._headers),
             sleep=self._sleep,
             log=self._log,
         )

@@ -1,0 +1,56 @@
+{
+  "code": 0,
+  "data": {
+    "stations": [
+      {
+        "id": "S109",
+        "deviceId": "S109",
+        "name": "Ang Mo Kio Avenue 5",
+        "location": {
+          "latitude": 1.3793,
+          "longitude": 103.85
+        }
+      },
+      {
+        "id": "S106",
+        "deviceId": "S106",
+        "name": "Jalan Noordin (Pulau Ubin)",
+        "location": {
+          "latitude": 1.4168,
+          "longitude": 103.9673
+        }
+      },
+      {
+        "id": "S117",
+        "deviceId": "S117",
+        "name": "Banyan Road (Jurong Island)",
+        "location": {
+          "latitude": 1.2542,
+          "longitude": 103.6741
+        }
+      }
+    ],
+    "readings": [
+      {
+        "timestamp": "2026-12-18T07:13:00+08:00",
+        "data": [
+          {
+            "stationId": "S109",
+            "value": 26.5
+          },
+          {
+            "stationId": "S106",
+            "value": 25.7
+          },
+          {
+            "stationId": "S117",
+            "value": 26.7
+          }
+        ]
+      }
+    ],
+    "readingType": "DBT 1M F",
+    "readingUnit": "deg C"
+  },
+  "errorMsg": ""
+}
