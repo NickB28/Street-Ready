@@ -17,4 +17,4 @@ I used PowerShell 5.1 on Windows 11 for all commands.
 If all 1,000 clients wait exactly 1 second and then exactly 2 seconds, they will retry at the same time and could overload the server again. Random waiting spreads the requests out, reducing the pressure on the server.
 
 ## Explain-it 2: why a 404 must not be retried
-TODO: write this in your own words, no AI.
+A  404 means the requested resource was not found. Retrying the same request is unlikely to fix the problem and wastes time and server resources
