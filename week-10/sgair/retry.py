@@ -51,16 +51,17 @@ def call_with_retry(
             return response
         if attempt == max_attempts - 1:
             break
-        header = response.headers.get("Retry-After") if response is not None else None
-        wait = retry_after(header, 8.0)
+        wait = (
+            retry_after(response.headers.get("Retry-After"), 8.0) if response is not None else None
+        )
         if wait is None:
             wait = backoff_delay(attempt, 0.5, 8.0, rng)
-
         if clock() - start + wait > deadline:
             break
         if log:
             log(f"attempt {attempt + 1} failed, waiting {wait:.2f}s")
         sleep(wait)
+
     if response is None:
         raise httpx.TimeoutException("gave up after repeated timeouts")
     return response
