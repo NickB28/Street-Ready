@@ -1,3 +1,4 @@
+import math
 import random
 import time
 from collections.abc import Callable
@@ -5,6 +6,7 @@ from collections.abc import Callable
 import httpx
 
 RETRY_STATUSES = {429, 500, 502, 503, 504}
+READ_TIMEOUT = 10.0
 
 
 def backoff_delay(attempt: int, base: float, cap: float, rng: random.Random) -> float:
@@ -26,6 +28,8 @@ def retry_after(value: str | None, cap: float) -> float | None:
         seconds = float(value)
     except ValueError:
         return None
+    if seconds < 0 or not math.isfinite(seconds):
+        return None
     return min(seconds, cap)
 
 
@@ -42,7 +46,10 @@ def call_with_retry(
     """Call send() until it works, a non-retryable answer comes, or we give up."""
     rng = rng or random.Random()
     start = clock()
+    response = None
     for attempt in range(max_attempts):
+        if clock() - start + READ_TIMEOUT > deadline:
+            break
         try:
             response = send()
         except httpx.TimeoutException:
@@ -52,7 +59,9 @@ def call_with_retry(
         if attempt == max_attempts - 1:
             break
         wait = (
-            retry_after(response.headers.get("Retry-After"), 8.0) if response is not None else None
+            retry_after(response.headers.get("Retry-After"), 8.0)
+            if response is not None and response.status_code in (429, 503)
+            else None
         )
         if wait is None:
             wait = backoff_delay(attempt, 0.5, 8.0, rng)
