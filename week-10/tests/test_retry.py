@@ -3,7 +3,7 @@ from collections.abc import Callable
 
 import httpx
 import pytest
-from sgair.retry import backoff_delay, call_with_retry
+from sgair.retry import backoff_delay, call_with_retry, retry_after
 
 
 def make_send(*items: httpx.Response | Exception) -> tuple[Callable[[], httpx.Response], list[int]]:
@@ -72,3 +72,33 @@ def test_backoff_delay_stays_within_bounds(attempt: int) -> None:
     rng = random.Random(0)
     for _ in range(100):
         assert 0 <= backoff_delay(attempt, 0.5, 8.0, rng) <= 8.0
+
+
+@pytest.mark.parametrize("value", ["-5", "nan", "inf"])
+def test_retry_after_rejects_bad_numbers(value: str) -> None:
+    assert retry_after(value, 8.0) is None
+
+
+def test_500_ignores_retry_after() -> None:
+    send, calls = make_send(httpx.Response(500, headers={"Retry-After": "7"}), httpx.Response(200))
+    sleeps: list[float] = []
+    call_with_retry(send, sleep=sleeps.append, rng=random.Random(0))
+    assert sleeps[0] <= 0.5
+
+
+def test_slow_calls_stop_before_the_deadline() -> None:
+    now = [0.0]
+
+    def clock() -> float:
+        return now[0]
+
+    def sleep(seconds: float) -> None:
+        now[0] += seconds
+
+    def send() -> httpx.Response:
+        now[0] += 9.0
+        raise httpx.ReadTimeout("slow")
+
+    with pytest.raises(httpx.TimeoutException):
+        call_with_retry(send, sleep=sleep, clock=clock, rng=random.Random(0))
+    assert now[0] <= 20.0
