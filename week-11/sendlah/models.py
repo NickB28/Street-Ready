@@ -36,14 +36,3 @@ class QuoteRequest(BaseModel):
             raise ValueError("amount must be between 10.00 and 5000.00")
 
         return value
-
-        if not amount.is_finite():
-            raise ValueError("amount must be finite")
-
-        if amount.as_tuple().exponent < -2:
-            raise ValueError("amount must have at most two decimal places")
-
-        if not Decimal("10.00") <= amount <= Decimal("5000.00"):
-            raise ValueError("amount must be between 10.00 and 5000.00")
-
-        return value
