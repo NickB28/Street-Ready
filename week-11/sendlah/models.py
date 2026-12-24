@@ -1,7 +1,7 @@
 ﻿from decimal import Decimal, InvalidOperation
 from enum import StrEnum
 
-from pydantic import BaseModel, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class Currency(StrEnum):
@@ -36,3 +36,10 @@ class QuoteRequest(BaseModel):
             raise ValueError("amount must be between 10.00 and 5000.00")
 
         return value
+
+
+class Recipient(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    name: str = Field(min_length=2, max_length=70)
+    account_number: str = Field(min_length=6, max_length=20, pattern=r"^[0-9]+$")
