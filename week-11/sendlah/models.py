@@ -43,3 +43,8 @@ class Recipient(BaseModel):
 
     name: str = Field(min_length=2, max_length=70)
     account_number: str = Field(min_length=6, max_length=20, pattern=r"^[0-9]+$")
+
+
+class TransferRequest(BaseModel):
+    quote_id: str
+    recipient: Recipient
