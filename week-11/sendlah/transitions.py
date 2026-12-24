@@ -1,4 +1,4 @@
-﻿from enum import StrEnum
+from enum import StrEnum
 
 
 class Status(StrEnum):
@@ -22,7 +22,7 @@ class IllegalTransition(Exception):
     pass
 
 
-def move(current, target):
+def move(current: Status, target: Status) -> Status:
     if target not in ALLOWED[current]:
         raise IllegalTransition(f"cannot move from {current}")
     return target

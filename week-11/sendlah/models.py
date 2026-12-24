@@ -1,4 +1,4 @@
-﻿from decimal import Decimal, InvalidOperation
+from decimal import Decimal, InvalidOperation
 from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -18,7 +18,7 @@ class QuoteRequest(BaseModel):
 
     @field_validator("send_amount", mode="before")
     @classmethod
-    def check_amount(cls, value):
+    def check_amount(cls, value: object) -> str:
         if not isinstance(value, str):
             raise ValueError("amount must be a decimal string")
         try:
@@ -29,7 +29,8 @@ class QuoteRequest(BaseModel):
         if not amount.is_finite():
             raise ValueError("amount must be finite")
 
-        if amount.as_tuple().exponent < -2:
+        exponent = amount.as_tuple().exponent
+        if isinstance(exponent, int) and exponent < -2:
             raise ValueError("amount must have at most two decimal places")
 
         if not Decimal("10.00") <= amount <= Decimal("5000.00"):
