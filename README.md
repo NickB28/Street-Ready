@@ -20,6 +20,7 @@ My goal is to build software that helps me create a strong portfolio.
 | 08 | Python: sgspend, packaged SQLite spending tracker (integer cents, all-or-nothing import, MAS USD rates) | [week-08](week-08/) | Submitted (see NOTES for gaps) |
 | 09 | Python + SQL: hdbsql, HDB resale prices in SQLite (loader, schema, 20 queries, runner, tests, findings, perf) | [week-09](week-09/) | Submitted (see NOTES for gaps) |
 | 10 | Python + HTTP: sgair, a resilient client for data.gov.sg air data (retry with full-jitter backoff, disk cache with TTL, pagination guard, CLI with exit codes, 60 zero-network tests) | [week-10](week-10/) | Submitted |
+| 11 | Python + FastAPI: sendlah, a remittance quote and transfer API (Decimal money, idempotency keys, transfer state machine, one error envelope, committed OpenAPI contract, 150+ tests) | [week-11](week-11/) | Submitted late (see NOTES) |
 
 ## How to run Week 01
 
