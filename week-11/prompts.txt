@@ -1,0 +1,221 @@
+Week 11 prompts (typed by Nick, pasted word for word)
+
+Screenshots are not included. The prompts below start on Wed 23 Dec at 20:13 UK time.
+
+---- ADD YOUR EARLIER WEEK 11 PROMPTS HERE (before Wed 23 Dec 20:13), then delete this line ----
+
+============================================================
+
+[1] Wed 23 Dec 20:13
+        if not amount.is_finite():
+            raise ValueError("amount must be finite")
+
+        if amount.as_tuple().exponent < -2:
+            raise ValueError("amount must have at most two decimal places")
+
+        if not Decimal("10.00") <= amount <= Decimal("5000.00"):
+            raise ValueError("amount must be between 10.00 and 5000.00")
+
+        return value
+
+------------------------------------------------------------
+
+[2] Wed 23 Dec 20:14
+paste the code using powershell
+
+------------------------------------------------------------
+
+[3] Wed 23 Dec 22:01
+open file
+
+------------------------------------------------------------
+
+[4] Thu 24 Dec 22:39
+i didnty do this i am back
+
+------------------------------------------------------------
+
+[5] Thu 24 Dec 22:40
+class Recipient(BaseModel):
+    name: str = Field(min_length=1, max_length=100)
+    account_number: str = Field(min_length=6, max_length=34)
+
+add everything using powershell
+
+------------------------------------------------------------
+
+[6] Thu 24 Dec 22:41
+class Recipient(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    name: str = Field(min_length=2, max_length=70)
+    account_number: str = Field(min_length=6, max_length=20, pattern=r"^[0-9]+$")
+
+------------------------------------------------------------
+
+[7] Thu 24 Dec 22:43
+class TransferRequest(BaseModel):
+    quote_id: str
+    recipient: Recipient
+
+------------------------------------------------------------
+
+[8] Thu 24 Dec 22:44
+from enum import StrEnum
+
+
+class Status(StrEnum):
+
+------------------------------------------------------------
+
+[9] Thu 24 Dec 22:44
+from enum import StrEnum
+
+
+class Status(StrEnum):
+    CREATED = "CREATED"
+    PROCESSING = "PROCESSING"
+    COMPLETED = "COMPLETED"
+    FAILED = "FAILED"
+    CANCELLED = "CANCELLED"
+
+------------------------------------------------------------
+
+[10] Thu 24 Dec 22:45
+ALLOWED = {
+    Status.CREATED: {Status.PROCESSING, Status.CANCELLED},
+    Status.PROCESSING: {Status.COMPLETED, Status.FAILED},
+    Status.COMPLETED: set(),
+    Status.FAILED: set(),
+    Status.CANCELLED: set(),
+}
+
+------------------------------------------------------------
+
+[11] Thu 24 Dec 22:46
+how much more left
+
+------------------------------------------------------------
+
+[12] Thu 24 Dec 22:47
+class IllegalTransition(Exception):
+    pass
+
+
+def move(current, target):
+    if target not in ALLOWED[current]:
+        raise IllegalTransition(f"cannot move from {current}")
+    return target
+
+------------------------------------------------------------
+
+[13] Thu 24 Dec 22:49
+yes
+
+------------------------------------------------------------
+
+[14] Thu 24 Dec 22:55
+imma go sleep
+
+------------------------------------------------------------
+
+[15] Fri 25 Dec 18:25
+back
+
+------------------------------------------------------------
+
+[16] Sat 26 Dec 13:27
+back
+
+------------------------------------------------------------
+
+[17] Sat 26 Dec 13:27
+how much is left can u bust it out in 5 min
+
+------------------------------------------------------------
+
+[18] Sat 26 Dec 13:27
+u write it better
+
+------------------------------------------------------------
+
+[19] Sat 26 Dec 13:28
+where to write
+
+------------------------------------------------------------
+
+[20] Sat 26 Dec 13:28
+what tine
+
+------------------------------------------------------------
+
+[21] Sat 26 Dec 13:30
+what should i write
+
+------------------------------------------------------------
+
+[22] Sat 26 Dec 13:31
+If the first payment worked but the reply was lost, the retry could pay Aisyah another S$250. She would receive S$500 instead of S$250.
+ The server checks the Idempotency-Key, recognises that the payment has already been processed and returns the original result without paying again. This is safe for the customer because they are only charged once, even if the same request is sent multiple times.
+
+------------------------------------------------------------
+
+[23] Sat 26 Dec 13:31
+My sgair retry loop resends requests after timeouts, connection errors, or temporary server failures, which is risky for a POST that moves money because it could pay twice, whereas a GET only retrieves information without changing anything.
+
+------------------------------------------------------------
+
+[24] Sat 26 Dec 13:33
+open visual studip
+
+------------------------------------------------------------
+
+[25] Sat 26 Dec 13:33
+is it done?
+
+------------------------------------------------------------
+
+[26] Sat 26 Dec 13:34
+help me
+
+------------------------------------------------------------
+
+[27] Sat 26 Dec 13:34
+My sgair retry loop resends requests after timeouts, connection errors, or temporary server failures, which is risky for a POST that moves money because it could pay twice, whereas a GET only retrieves information without changing anything.
+
+------------------------------------------------------------
+
+[28] Sat 26 Dec 13:35
+1. Money must never be a float because floats can introduce small precision errors, causing incorrect financial calculations. We use `Decimal` instead.
+2. `receive_amount` rounds down because the system must not pay the recipient more money than the calculated amount. idk
+
+------------------------------------------------------------
+
+[29] Sat 26 Dec 13:35
+1. Money must never be a float because floats can introduce small precision errors, leading to incorrect financial calculations. We use Decimal instead.
+2. receive_amount rounds down because we must never promise or pay more than the calculated amount. Otherwise, Sendlah would lose money on every transfer where it overpays.
+
+------------------------------------------------------------
+
+[30] Sat 26 Dec 13:36
+* 400: The Idempotency-Key is missing, making the transfer request incomplete.
+* 404: The requested quote, recipient or transfer cannot be found.
+* 409: The same key is used with different data, a quote has already been used, or an invalid status change is attempted.
+* 410: The quote has expired and is no longer valid.
+* 422: Invalid input, such as incorrect amounts, currencies or missing required fields, is rejected before the route runs.
+
+------------------------------------------------------------
+
+[31] Sat 26 Dec 13:37
+* 400: The Idempotency-Key is missing, making the transfer request incomplete.
+* 404: The quote, transfer or route cannot be found, or `/advance` is disabled, because the requested resource is unavailable.
+* 409: A key is reused with different data, a quote is already used, or a status change is invalid, because the request conflicts with the system's existing state.
+* 410: The quote has expired because it was valid once but is no longer usable.
+* 422: Invalid amounts, currencies or missing required fields are rejected before the route runs because the input fails validation.
+
+------------------------------------------------------------
+
+[32] Sat 26 Dec 13:37
+I learnt that a `Protocol` defines what methods a class must provide without controlling how they are implemented. I now understand why separating storage from the API logic makes the code more flexible and allows me to replace in-memory storage with a database in Week 12 without rewriting the routes.
+
+------------------------------------------------------------
