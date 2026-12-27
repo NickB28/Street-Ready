@@ -41,3 +41,8 @@ def test_final_states_have_no_exits(final: Status) -> None:
 
 def test_every_status_is_in_the_table() -> None:
     assert set(ALLOWED) == set(Status)
+
+
+def test_the_error_message_names_the_target_state_too() -> None:
+    with pytest.raises(IllegalTransition, match="COMPLETED to CREATED"):
+        move(Status.COMPLETED, Status.CREATED)

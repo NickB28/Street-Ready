@@ -24,5 +24,5 @@ class IllegalTransition(Exception):
 
 def move(current: Status, target: Status) -> Status:
     if target not in ALLOWED[current]:
-        raise IllegalTransition(f"cannot move from {current}")
+        raise IllegalTransition(f"cannot move from {current} to {target}")
     return target
