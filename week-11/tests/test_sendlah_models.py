@@ -1,3 +1,4 @@
+from decimal import Decimal
 from typing import Any
 
 import pytest
@@ -11,7 +12,7 @@ def quote(amount: Any, currency: Any = "MYR") -> QuoteRequest:
 
 @pytest.mark.parametrize("amount", ["10.00", "10", "250.5", "5000.00", "999.99", "1000.00"])
 def test_good_amounts_are_accepted(amount: str) -> None:
-    assert quote(amount).send_amount == amount
+    assert quote(amount).send_amount == Decimal(amount)
 
 
 @pytest.mark.parametrize("amount", [250.5, 250, 100.0])
@@ -75,3 +76,17 @@ def test_account_numbers_of_6_and_20_digits_are_accepted(number: str) -> None:
 def test_transfer_request_needs_a_valid_recipient() -> None:
     with pytest.raises(ValidationError):
         TransferRequest(quote_id="q1", recipient={"name": "A", "account_number": "123456"})  # type: ignore[arg-type]
+
+
+def test_the_model_holds_a_decimal_not_text() -> None:
+    parsed = quote("250.50").send_amount
+    assert isinstance(parsed, Decimal)
+    assert parsed == Decimal("250.50")
+
+
+@pytest.mark.parametrize(
+    "amount", ["1e3", "1E3", "1_000", " 100 ", "+100", "100.", ".5", "1,000.00", "１００", "١٠٠"]
+)
+def test_only_plain_digits_with_optional_decimals_are_accepted(amount: str) -> None:
+    with pytest.raises(ValidationError):
+        quote(amount)

@@ -1,3 +1,4 @@
+import re
 from decimal import Decimal, InvalidOperation
 from enum import StrEnum
 
@@ -13,14 +14,16 @@ class Currency(StrEnum):
 
 
 class QuoteRequest(BaseModel):
-    send_amount: str
+    send_amount: Decimal
     target_currency: Currency
 
     @field_validator("send_amount", mode="before")
     @classmethod
-    def check_amount(cls, value: object) -> str:
+    def check_amount(cls, value: object) -> Decimal:
         if not isinstance(value, str):
             raise ValueError("amount must be a decimal string")
+        if re.fullmatch(r"[0-9]+(\.[0-9]{1,2})?", value) is None:
+            raise ValueError("amount must be a decimal string with at most two decimal places")
         try:
             amount = Decimal(value)
         except InvalidOperation:
@@ -36,7 +39,7 @@ class QuoteRequest(BaseModel):
         if not Decimal("10.00") <= amount <= Decimal("5000.00"):
             raise ValueError("amount must be between 10.00 and 5000.00")
 
-        return value
+        return amount
 
 
 class Recipient(BaseModel):
