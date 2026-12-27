@@ -9,7 +9,7 @@ PowerShell 5.1 on Windows 11, with a `.venv` virtual environment. I did not use 
 ## Submitted late
 
 This week was due Thu 24 Dec 2026, 11:59 PM SGT. I pushed after that, so by R8 it counts as late.
-I have told Cletus. Commits are on three days (Wed 23, Thu 24 and Fri 25 Dec), so R1 is met.
+I did not email Cletus before the deadline. Commits are on three days (Wed 23, Thu 24 and Fri 25 Dec), but only the earlier ones were before the deadline and Cletus counts days in SGT, so R1 is not met.
 
 ## What I learnt
 
@@ -71,6 +71,12 @@ Choices Claude made that the spec did not spell out (I should be able to say why
 - A quote counts as expired at exactly 60 seconds (`now >= expires_at`).
 - The stretch "stale rates" 503 is NOT done: the rates are dated 16 Dec, so it would reject every quote.
   The stretch "20 simultaneous requests" IS done, as a test against a real uvicorn server.
+
+## R6 check from the Week 11 review
+
+Why does `check_amount` use `mode="before"`, and what would Pydantic v2 do with `250.5` on a `str` field if that validator were removed?
+
+Using `mode="before"` lets the validator check the original input before Pydantic converts it, so formats like `"1e3"` and `"1_000"` can be rejected. It also allows my validator to reject `250.5` with my own error message. Without the validator, Pydantic v2 rejects `250.5` on a `str` field with the error `Input should be a valid string (string_type)`.
 
 ## Explain-it (no LLM)
 
