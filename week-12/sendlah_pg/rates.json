@@ -1,0 +1,21 @@
+{
+  "base": "SGD",
+  "as_of": "2026-12-16",
+  "source": "ECB euro foreign exchange reference rates for 16 December 2026, as published in the Official Journal of the EU (C/2026/6427). Each SGD rate is a cross rate: (units of target per 1 EUR) / (SGD per 1 EUR), rounded to 6 decimal places.",
+  "source_url": "https://eur-lex.europa.eu/eli/C/2026/6427/oj/eng/pdf",
+  "eur_inputs": {
+    "SGD": "1.3944",
+    "MYR": "4.4753",
+    "INR": "98.5785",
+    "PHP": "68.544",
+    "IDR": "19708.26",
+    "USD": "1.0704"
+  },
+  "rates": {
+    "MYR": "3.209481",
+    "INR": "70.695998",
+    "PHP": "49.156627",
+    "IDR": "14133.864028",
+    "USD": "0.767642"
+  }
+}

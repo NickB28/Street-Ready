@@ -7,6 +7,25 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    # A throwaway Postgres that lives only for this job. Major version pinned.
+    # trust auth means there is no password anywhere in this file.
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_DB: sendlah
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d sendlah"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      SENDLAH_DATABASE_URL: postgresql+psycopg://postgres@localhost:5432/sendlah
+      SENDLAH_REQUIRE_POSTGRES: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,5 +54,22 @@ jobs:
         run: mypy --strict week-10
       - name: Type-check week-11 with mypy
         run: mypy --strict week-11
-      - name: Run tests
+      - name: Type-check week-12 with mypy
+        run: mypy --strict week-12
+      - name: Migrations go up, down and up again
+        working-directory: week-12
+        run: |
+          alembic upgrade head
+          alembic downgrade base
+          alembic upgrade head
+      - name: Models and migrations agree (alembic check)
+        working-directory: week-12
+        run: alembic check
+      - name: Week 12 tests on real Postgres (nothing may be skipped)
+        run: |
+          pytest week-12 -ra -q 2>&1 | tee week12.log
+          if grep -qiE "[0-9]+ skipped" week12.log; then
+            echo "Week 12 tests were skipped. Postgres tests must run in CI." && exit 1
+          fi
+      - name: Run all tests
         run: pytest
