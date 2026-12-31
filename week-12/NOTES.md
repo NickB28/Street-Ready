@@ -87,7 +87,7 @@ A UNIQUE constraint is safer because the database prevents duplicate keys from b
 
 ### (d) What `downgrade()` does, and why it is almost never run in production
 
-TODO (Nick): ______
+`SELECT ... FOR UPDATE` locks the selected row so that only one request can modify it at a time. Without the lock, both the cancel and advance requests could read the status as CREATED and attempt conflicting updates. With the lock, the second request must wait until the first transaction finishes. It then reads the updated status and checks whether its requested transition is still allowed, preventing conflicting or invalid state changes.
 
 ## R6: one thing I can explain line by line
 
