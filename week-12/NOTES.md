@@ -83,7 +83,7 @@ Think about a cancel and an advance arriving at the same moment
 
 ### (c) Why money is NUMERIC and not double precision
 
-TODO (Nick): ______
+A UNIQUE constraint is safer because the database prevents duplicate keys from being inserted, even when multiple requests arrive at the same time. If 10 requests check whether the key exists before inserting, they could all find that it does not exist and attempt to insert it. This is called a race condition. With a UNIQUE constraint, only one request can successfully insert the key, and the others will be prevented from creating duplicates.
 
 ### (d) What `downgrade()` does, and why it is almost never run in production
 
