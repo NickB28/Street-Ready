@@ -79,7 +79,7 @@ A UNIQUE constraint is safer because the database prevents duplicate keys from b
 Think about a cancel and an advance arriving at the same moment
 (`test_cancel_and_advance_at_once_never_both_win`).
 
-TODO (Nick): ______
+`SELECT ... FOR UPDATE` locks the selected row so that only one request can modify it at a time. Without the lock, both the cancel and advance requests could read the status as CREATED and attempt conflicting updates. With the lock, the second request must wait until the first transaction finishes. It then reads the updated status and checks whether its requested transition is still allowed, preventing conflicting or invalid state changes.
 
 ### (c) Why money is NUMERIC and not double precision
 
