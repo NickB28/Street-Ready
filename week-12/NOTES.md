@@ -28,7 +28,7 @@ I should not have to rely on code I cannot explain. These are the files I have n
 - Locally I run the in-memory tests only unless I have set up a Postgres. The Postgres tests ran
   in Claude's workspace and run in CI against a `postgres:17` service container.
 
-TODO (Nick): say here whether you ran Postgres yourself (installer / Neon) and what happened.
+I did not install or run Postgres on my own computer this week. I ran the tests locally without a database (the Postgres tests were skipped), and the Postgres tests ran only in Claude's workspace and in GitHub CI, where they passed.
 
 ## What I corrected after `alembic revision --autogenerate`
 
