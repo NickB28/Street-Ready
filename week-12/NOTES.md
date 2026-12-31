@@ -13,9 +13,14 @@ The Explain-its below are written by me with no help from an LLM.
 I had a second AI chat open earlier in the programme, which is why other assistants are
 mentioned in `prompts.txt` where they were used.
 
-TODO (Nick): change anything above that is not true. Then read every file listed above and make
-sure you can explain each line before you submit (R6). Write "I can" or "I cannot yet" here for
-each file: ______
+Can I explain each file line by line (R6)? Being honest, on 31 Dec:
+
+- `pg_repository.py`: I can.
+- `orm.py`: not yet.
+- The two migrations (`0001`, `0002`): not yet.
+- The tests: not yet.
+
+I should not have to rely on code I cannot explain. These are the files I have not learned yet, and I will study them after this submission.
 
 ## What I did NOT do
 
