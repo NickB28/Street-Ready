@@ -88,7 +88,9 @@ A UNIQUE constraint is safer because the database prevents duplicate keys from b
 
 `SELECT ... FOR UPDATE` locks the selected row so that only one request can modify it at a time. Without the lock, both the cancel and advance requests could read the status as CREATED and attempt conflicting updates. With the lock, the second request must wait until the first transaction finishes. It then reads the updated status and checks whether its requested transition is still allowed, preventing conflicting or invalid state changes.
 
-## R6: one thing I can explain line by line
+Function explained: `create_transfer` in `pg_repository.py`.
+
+This code attempts to insert a new transfer into the database. If a UNIQUE constraint is violated, it catches the `IntegrityError` and checks whether a transfer with the same idempotency key already exists. If it does, it returns the original transfer with `False`, preventing duplicates. If the quote has already been used, it raises `QuoteAlreadyUsed`. If the insertion succeeds, it returns the new transfer with `True`.## R6: one thing I can explain line by line
 
 This week, I learnt that enforcing rules in the database is more reliable than relying only on Python code, especially when multiple requests happen at the same time. Python checks can fail because two requests may read the same data before either updates it. Database constraints and row locks prevent duplicate records and conflicting updates. I also learnt that Python is important for handling database errors and returning appropriate responses. Using both together helps maintain data integrity and makes the application more reliable.
 
