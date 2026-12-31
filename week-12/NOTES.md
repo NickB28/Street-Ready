@@ -90,8 +90,7 @@ A UNIQUE constraint is safer because the database prevents duplicate keys from b
 
 ## R6: one thing I can explain line by line
 
-TODO (Nick): pick ONE function from `pg_repository.py` (suggestion: `create_transfer` or
-`change_status`) and explain it line by line here, in your own words.
+This week, I learnt that enforcing rules in the database is more reliable than relying only on Python code, especially when multiple requests happen at the same time. Python checks can fail because two requests may read the same data before either updates it. Database constraints and row locks prevent duplicate records and conflicting updates. I also learnt that Python is important for handling database errors and returning appropriate responses. Using both together helps maintain data integrity and makes the application more reliable.
 
 ## Submission and rules
 
