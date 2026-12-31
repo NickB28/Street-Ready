@@ -63,8 +63,7 @@ Autogenerate gave a first draft. I (with Claude) changed it by hand:
 
 ## What I learnt
 
-TODO (Nick): 3 to 6 sentences in your own words. For example, what surprised you about the database
-enforcing a rule versus Python enforcing it.
+This week, I learnt that enforcing rules in the database is more reliable than relying only on Python code, especially when multiple requests happen at the same time. Python checks can fail because two requests may read the same data before either updates it. Database constraints and row locks prevent duplicate records and conflicting updates. I also learnt that Python is important for handling database errors and returning appropriate responses. Using both together helps maintain data integrity and makes the application more reliable.
 
 ## Explain-its (my own words, no LLM)
 
