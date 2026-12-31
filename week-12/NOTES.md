@@ -72,7 +72,7 @@ enforcing a rule versus Python enforcing it.
 
 Use the 10-thread test (`test_ten_threads_with_one_key_make_exactly_one_row`) in your answer.
 
-TODO (Nick): ______
+A UNIQUE constraint is safer because the database prevents duplicate keys from being inserted, even when multiple requests arrive at the same time. If 10 requests check whether the key exists before inserting, they could all find that it does not exist and attempt to insert it. This is called a race condition. With a UNIQUE constraint, only one request can successfully insert the key, and the others will be prevented from creating duplicates.
 
 ### (b) What `SELECT ... FOR UPDATE` prevents on cancel, compared to just reading the status then updating
 
