@@ -74,33 +74,27 @@ This week, I learnt that enforcing rules in the database is more reliable than r
 
 ### (a) Why a UNIQUE constraint beats SELECT-then-INSERT for idempotency keys
 
-Use the 10-thread test (`test_ten_threads_with_one_key_make_exactly_one_row`) in your answer.
-
 A UNIQUE constraint is safer because the database prevents duplicate keys from being inserted, even when multiple requests arrive at the same time. If 10 requests check whether the key exists before inserting, they could all find that it does not exist and attempt to insert it. This is called a race condition. With a UNIQUE constraint, only one request can successfully insert the key, and the others will be prevented from creating duplicates.
 
 ### (b) What `SELECT ... FOR UPDATE` prevents on cancel, compared to just reading the status then updating
-
-Think about a cancel and an advance arriving at the same moment
-(`test_cancel_and_advance_at_once_never_both_win`).
 
 `SELECT ... FOR UPDATE` locks the selected row so that only one request can modify it at a time. Without the lock, both the cancel and advance requests could read the status as CREATED and attempt conflicting updates. With the lock, the second request must wait until the first transaction finishes. It then reads the updated status and checks whether its requested transition is still allowed, preventing conflicting or invalid state changes.
 
 ### (c) Why money is NUMERIC and not double precision
 
-A UNIQUE constraint is safer because the database prevents duplicate keys from being inserted, even when multiple requests arrive at the same time. If 10 requests check whether the key exists before inserting, they could all find that it does not exist and attempt to insert it. This is called a race condition. With a UNIQUE constraint, only one request can successfully insert the key, and the others will be prevented from creating duplicates.
+Money is stored as NUMERIC because it represents decimal values exactly. Double precision uses floating-point representation, meaning values like 0.10 cannot always be represented exactly. This can cause small rounding errors that accumulate during calculations. NUMERIC prevents these inaccuracies and ensures financial calculations remain precise.
 
 ### (d) What `downgrade()` does, and why it is almost never run in production
 
-`SELECT ... FOR UPDATE` locks the selected row so that only one request can modify it at a time. Without the lock, both the cancel and advance requests could read the status as CREATED and attempt conflicting updates. With the lock, the second request must wait until the first transaction finishes. It then reads the updated status and checks whether its requested transition is still allowed, preventing conflicting or invalid state changes.
+The `downgrade()` function reverses the changes made by a database migration, returning the database schema to its previous version. For example, if an upgrade creates a table, the downgrade may drop that table. This could permanently delete all the data stored in it. In production, it is usually safer to create a new migration that fixes the problem without losing existing data.
+
+## R6: one thing I can explain line by line
 
 Function explained: `create_transfer` in `pg_repository.py`.
 
 This code attempts to insert a new transfer into the database. If a UNIQUE constraint is violated, it catches the `IntegrityError` and checks whether a transfer with the same idempotency key already exists. If it does, it returns the original transfer with `False`, preventing duplicates. If the quote has already been used, it raises `QuoteAlreadyUsed`. If the insertion succeeds, it returns the new transfer with `True`.
 
-Line by line, the rest: the first lines build the row. It holds the transfer's data, including its ID, quote ID and idempotency key. `with self._sessions.begin() as session:` means the transaction is automatically committed if the block finishes successfully, or rolled back if an error occurs. The bare `raise` at the end runs when the error is not handled by either of the previous conditions, and it re-raises the original error.## R6: one thing I can explain line by line
-
-This week, I learnt that enforcing rules in the database is more reliable than relying only on Python code, especially when multiple requests happen at the same time. Python checks can fail because two requests may read the same data before either updates it. Database constraints and row locks prevent duplicate records and conflicting updates. I also learnt that Python is important for handling database errors and returning appropriate responses. Using both together helps maintain data integrity and makes the application more reliable.
-
+Line by line, the rest: the first lines build the row. It holds the transfer's data, including its ID, quote ID and idempotency key. `with self._sessions.begin() as session:` means the transaction is automatically committed if the block finishes successfully, or rolled back if an error occurs. The bare `raise` at the end runs when the error is not handled by either of the previous conditions, and it re-raises the original error.
 ## Submission and rules
 
 - R1 (commits on 3+ different days): NOT MET. In Singapore time I committed on Tue 29 Dec and Thu 31 Dec. I made no commit on Wed 30 Dec, so I have only 2 days. I did not fake or change any commit dates.
